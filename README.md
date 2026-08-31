@@ -1,10 +1,5 @@
 # LiDAE
 
-## Introduction
-LiDAE (Lightweight Dehazing and Attention Enhancement Network) is a plug-and-play lightweight network for image enhancement, aiming to boost drone-based object detection performance under hazy conditions. As shown in the following architecture, when integrated with a baseline detector X, the resulting X-LiDAE system operates as follows: 
-![架构图](./images/整体架构.png)
-
-
 ## Requirements
 - opencv-python~=4.11.0.86
 - numpy~=2.1.2
