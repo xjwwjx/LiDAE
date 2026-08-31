@@ -133,4 +133,6 @@ Thank the authors of above projects for open-sourcing their assets!
 
 ## Licence
 
+This project is released under the [MIT License](LICENSE). Copyright (c) 2025 xjwwjx.
+
 ## Citation

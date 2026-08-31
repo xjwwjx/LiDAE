@@ -427,7 +427,7 @@ MMDetection 是一款由来自不同高校和企业的研发人员共同参与�
 
 ## 开源许可证
 
-该项目采用 [Apache 2.0 开源许可证](LICENSE)。
+该项目采用 [MIT 开源许可证](LICENSE)，版权所有 (c) 2025 xjwwjx。
 
 ## OpenMMLab 的其他项目
 
