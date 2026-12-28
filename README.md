@@ -24,6 +24,27 @@ The new front end is packaged separately from the original MMDetection integrati
 The earlier checkpoints and configs below belong to the original release and do
 not reproduce these numbers.
 
+## Dataset images and evaluation splits
+
+Download images from the original providers and follow their terms of use.
+The two external subsets use selected frames, not the complete source splits.
+
+| Dataset | Images | Selection |
+|---|---|---|
+| [HazyDet](https://github.com/GrokCV/HazyDet) | [Baidu Netdisk](https://pan.baidu.com/s/1KKWqTbG1oBAdlIZrTzTceQ?pwd=grok) · `grok` | 8,000 train / 1,000 validation / 2,000 paired test images |
+| RDDTS | [HazyDet archive](https://pan.baidu.com/s/1KKWqTbG1oBAdlIZrTzTceQ?pwd=grok) · `grok` | 600 images, 19,296 boxes |
+| [UAVDT-night](https://sites.google.com/view/grli-uavdt/) | [UAVDT-Benchmark-M](https://drive.google.com/file/d/1m8KA6oPIRK_Iwt9TYFquC87vBc_8wRVc/view?usp=sharing) | 1,000 frames, 20,128 boxes |
+| [DroneVehicle](https://github.com/VisDrone/DroneVehicle) | [Train](https://pan.baidu.com/s/1ptZCJ1mKYqFnMnsgqEyoGg?pwd=ngar) · [Val](https://pan.baidu.com/s/1e6e9mESZecpME4IEdU8t3Q?pwd=jnj6) · [Test](https://pan.baidu.com/s/1JlXO4jEUQgkR1Vco1hfKhg?pwd=tqwc) | 1,040 RGB images, 27,087 boxes |
+
+For UAVDT-night, match the original frame names in sequences M1004, M1005,
+M1006, M1008 and M1009 to the COCO image paths. For DroneVehicle, use
+`manifest.csv` to select 664/54/322 RGB images from train/val/test. The
+`image_source` column refers to [McCheng/DroneVehicle](https://huggingface.co/datasets/McCheng/DroneVehicle)
+or [DroneVehicleNoBorder](https://huggingface.co/datasets/nonameplease/DroneVehicleNoBorder).
+Read `zip_member`, crop `border_removed` pixels on each side, then save as
+`images/<image>`. A zero value means no cropping. Use
+`annotations_coco_unified.json` for evaluation.
+
 ## Requirements
 - opencv-python~=4.11.0.86
 - numpy~=2.1.2
