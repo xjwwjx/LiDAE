@@ -1,5 +1,29 @@
 # LiDAE
 
+## Real-fog vehicle detection · 12-04-v1
+
+LiIA predicts image-specific filter parameters and is trained jointly with the detector.
+The results below use the same dehazing initialization before joint training for all
+four detectors. VFNet uses a three-class head in both runs.
+
+| Detector | Baseline mAP | LiDAE mAP | Paired gain (pp) | Baseline FPS | LiDAE FPS |
+|---|---:|---:|---:|---:|---:|
+| FCOS | 30.17 ± 0.36 | 33.42 ± 0.65 | +3.25 ± 0.69 | 53.72 | 46.95 |
+| ATSS | 28.97 ± 0.03 | 32.47 ± 0.89 | +3.51 ± 0.89 | 51.18 | 44.84 |
+| GFL | 31.42 ± 0.66 | 34.31 ± 0.67 | +2.88 ± 1.14 | 50.65 | 44.64 |
+| VFNet | 31.02 ± 0.58 | 33.59 ± 0.69 | +2.57 ± 1.26 | 45.69 | 40.14 |
+
+For each seed (0, 1, 2), we average mAP equally over RDDTS, UAVDT-night and
+DroneVehicle. Values are means ± sample standard deviations across seeds.
+Gains use paired, unrounded scores. FPS is measured on an RTX 4090 D at batch size 1.
+
+- [Table II, per-seed measurements and verification](benchmarks/12-04-v1/)
+- [LiIA 12-04-v1 PyTorch front end and optional fused CUDA inference](liia_1204/)
+
+The new front end is packaged separately from the original MMDetection integration.
+The earlier checkpoints and configs below belong to the original release and do
+not reproduce these numbers.
+
 ## Requirements
 - opencv-python~=4.11.0.86
 - numpy~=2.1.2
@@ -26,8 +50,8 @@
 - shapely~=2.1.0
 - requests~=2.32.3
 
-## Base Configuration
-Without tweaking hyperparameters carefully, the default configuration files provided in the `configs` folder can be directly used for many detectors: 
+## Original release · base configuration
+Without tweaking hyperparameters carefully, the default configuration files provided in the `configs` folder can be directly used for many detectors:
 ```bash
 optim_wrapper = dict(
     clip_grad=dict(max_norm=15, norm_type=2),
@@ -48,7 +72,9 @@ param_scheduler = [
 ]
 ```
 
-## Train and Inference
+## Original release · training and inference
+
+Use the original configuration downloads below and place the files under `configs/` with the names used here.
 
 Train FCOS-LiDAE
 ```bash
@@ -62,25 +88,25 @@ python tools/train.py configs/ATSS_LiDAE.py --work-dir work-dir_ATSS_LiDAE
 
 Train GFL-LiDAE
 ```bash
-python tools/train.py configs/GFL-LiDAE.py --work-dir work-dir_GFL-LiDAE
+python tools/train.py configs/GFL_LiDAE.py --work-dir work-dir_GFL_LiDAE
 ```
 
 Test FCOS-LiDAE
 ```bash
-python tools/train.py configs/FCOS_LiDAE.py work-dir_FCOS_LiDAE/fcos_lidae.pth --work-dir work-dir_FCOS_LiDAE
+python tools/test.py configs/FCOS_LiDAE.py work-dir_FCOS_LiDAE/fcos_lidae.pth --work-dir work-dir_FCOS_LiDAE
 ```
 
 Test ATSS-LiDAE
 ```bash
-python tools/train.py configs/ATSS_LiDAE.py work-dir_ATSS_LiDAE/atss_lidae.pth --work-dir work-dir_ATSS_LiDAE
+python tools/test.py configs/ATSS_LiDAE.py work-dir_ATSS_LiDAE/atss_lidae.pth --work-dir work-dir_ATSS_LiDAE
 ```
 
 Test GFL-LiDAE
 ```bash
-python tools/train.py configs/GFL_LiDAE.py work-dir_GFL_LiDAE/gfl_lidae.pth --work-dir work-dir_GFL_LiDAE
+python tools/test.py configs/GFL_LiDAE.py work-dir_GFL_LiDAE/gfl_lidae.pth --work-dir work-dir_GFL_LiDAE
 ```
 
-## Results
+## Original release · results
 
 ### HazyDet
 | | Test-mAP(%) ↑ | RDDTS-mAP(%) ↑ | Flops(G) ↓ | Params(M) ↓ |
@@ -108,7 +134,7 @@ python tools/train.py configs/GFL_LiDAE.py work-dir_GFL_LiDAE/gfl_lidae.pth --wo
 | GFL-LiDAE  | **20.3**      | 215        | 35.226      |
 |            | 1.0           | 9          | 2.785       |
 
-## Model Release
+## Original release · checkpoints and configurations
 | name | Params(M) | model | config |
 |------------|:-------------:|:-----------:|:-----------:|
 | FCOS-LiDAE | 35.189 | [model](https://pan.baidu.com/s/1tN0mXuef3iwzlc7FNQflOg?pwd=jwsh) | [config](https://pan.baidu.com/s/1FBuNjFwfhq8Bav7de88n4Q?pwd=ia8b) |
@@ -129,5 +155,3 @@ Thank the authors of above projects for open-sourcing their assets!
 ## Licence
 
 This project is released under the [MIT License](LICENSE). Copyright (c) 2025 xjwwjx.
-
-## Citation
