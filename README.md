@@ -47,22 +47,21 @@ Read `zip_member`, crop `border_removed` pixels on each side, then save as
 
 ## Annotations and checkpoints
 
-[Download the 2026-12-25 experiment archive on Baidu Netdisk](https://pan.baidu.com/s/1yE2XdEcph95-8peNrkmD9A?pwd=rygu)
-· Access code: `rygu` · Folder: `LiDAE_论文实验_20261225`
+[Download LiDAE 12-04-v1 on Baidu Netdisk](https://pan.baidu.com/s/1kc3UJ5qh9gWM3EM3l1Bgag?pwd=mdya) · Access code: `mdya`
 
-Select the ZIPs you need below. Images are available from the original providers
-[above](#dataset-images-and-evaluation-splits). The archive also contains historical
-experiments. **Only 12 of the 24 detector checkpoints match the current Table II.**
-The following list is based on the local archive manifest.
+Use the files below for Table II. Each detector ZIP contains seeds 0, 1 and 2.
+The VFNet baseline and VFNet-LiDAE both use three classes.
 
-| Resource | File in the archive | Contents |
+| Detector | Baseline | LiDAE |
 |---|---|---|
-| Annotations | `01_Annotations_and_links.zip` | HazyDet train/val/test, RDDTS, UAVDT-night, DroneVehicle and the RGB selection manifest |
-| LiIA 12-04-v1 initialization | `05_Standalone_dehazing.zip` | `dehaze_LiIA/LiIA-1204-v1-pre-adapt-6ee3549f.pth` |
-| FCOS baseline | `W_FCOS_baseline.zip` | Seeds 0, 1, 2 |
-| FCOS + LiDAE | `W_FCOS_LiDAE.zip` | Seeds 0, 1, 2 |
-| ATSS baseline | `W_atss_Baseline.zip` | Seeds 0, 1, 2 |
-| GFL baseline | `W_gfl_Baseline.zip` | Seeds 0, 1, 2 |
+| FCOS | `fcos_Baseline.zip` | `fcos_LiDAE.zip` |
+| ATSS | `atss_Baseline.zip` | `atss_LiDAE.zip` |
+| GFL | `gfl_Baseline.zip` | `gfl_LiDAE.zip` |
+| VFNet | `vfnet_Baseline.zip` | `vfnet_LiDAE.zip` |
+
+- **Initialization** · `LiIA_1204_pretrained.zip` contains the common LiIA checkpoint used before joint training.
+- **Annotations** · `LiDAE_Annotations.zip` contains HazyDet train/val/test COCO annotations, the three evaluation splits and the DroneVehicle RGB selection manifest. Download the [original images](#dataset-images-and-evaluation-splits) separately.
+- **Verification** · Run `python verify_downloads.py` in the folder containing all ten ZIPs, `checkpoints.csv` and `SHA256SUMS.txt`. The [checkpoint manifest](benchmarks/12-04-v1/checkpoints.csv) maps the original hashes in [timing.csv](benchmarks/12-04-v1/timing.csv) to the exported files. The exports contain model parameters without optimizer state or training logs.
 
 For the three real-fog evaluations, use these paths inside the annotation ZIP:
 
@@ -70,11 +69,10 @@ For the three real-fog evaluations, use these paths inside the annotation ZIP:
 - UAVDT-night: `annotations/RDDTS-external/UAVDT/night-fog/annotations_coco.json`
 - DroneVehicle: `annotations/RDDTS-external/DroneVehicle/fog/annotations_coco_unified.json` and the adjacent `manifest.csv`
 
-Keep the seed directories when extracting `epoch_12.pth`. Compare each file's
-SHA-256 with the [current checkpoint list](benchmarks/12-04-v1/timing.csv).
-The archived ATSS, GFL and VFNet **LiDAE** runs use an earlier initialization.
-The archived VFNet baseline uses an 80-class head. These four groups are not
-the checkpoints used for the current comparison.
+The root of `LiDAE_12-04-v1_20261228` contains the current release. The nested
+`LiDAE_论文实验_20261225` folder preserves comparison models, ablations, logs,
+predictions and source notes. Its historical manifests still list eight older
+detector ZIPs that were removed. Use the root manifests for Table II.
 
 ## Requirements
 - opencv-python~=4.11.0.86
