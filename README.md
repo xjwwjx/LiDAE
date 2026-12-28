@@ -45,6 +45,37 @@ Read `zip_member`, crop `border_removed` pixels on each side, then save as
 `images/<image>`. A zero value means no cropping. Use
 `annotations_coco_unified.json` for evaluation.
 
+## Annotations and checkpoints
+
+[Download the 2026-12-25 experiment archive on Baidu Netdisk](https://pan.baidu.com/s/1yE2XdEcph95-8peNrkmD9A?pwd=rygu)
+· Access code: `rygu` · Folder: `LiDAE_论文实验_20261225`
+
+Select the ZIPs you need below. Images are available from the original providers
+[above](#dataset-images-and-evaluation-splits). The archive also contains historical
+experiments. **Only 12 of the 24 detector checkpoints match the current Table II.**
+The following list is based on the local archive manifest.
+
+| Resource | File in the archive | Contents |
+|---|---|---|
+| Annotations | `01_Annotations_and_links.zip` | HazyDet train/val/test, RDDTS, UAVDT-night, DroneVehicle and the RGB selection manifest |
+| LiIA 12-04-v1 initialization | `05_Standalone_dehazing.zip` | `dehaze_LiIA/LiIA-1204-v1-pre-adapt-6ee3549f.pth` |
+| FCOS baseline | `W_FCOS_baseline.zip` | Seeds 0, 1, 2 |
+| FCOS + LiDAE | `W_FCOS_LiDAE.zip` | Seeds 0, 1, 2 |
+| ATSS baseline | `W_atss_Baseline.zip` | Seeds 0, 1, 2 |
+| GFL baseline | `W_gfl_Baseline.zip` | Seeds 0, 1, 2 |
+
+For the three real-fog evaluations, use these paths inside the annotation ZIP:
+
+- RDDTS: `annotations/HazyDet/RDDTS/test_coco.json`
+- UAVDT-night: `annotations/RDDTS-external/UAVDT/night-fog/annotations_coco.json`
+- DroneVehicle: `annotations/RDDTS-external/DroneVehicle/fog/annotations_coco_unified.json` and the adjacent `manifest.csv`
+
+Keep the seed directories when extracting `epoch_12.pth`. Compare each file's
+SHA-256 with the [current checkpoint list](benchmarks/12-04-v1/timing.csv).
+The archived ATSS, GFL and VFNet **LiDAE** runs use an earlier initialization.
+The archived VFNet baseline uses an 80-class head. These four groups are not
+the checkpoints used for the current comparison.
+
 ## Requirements
 - opencv-python~=4.11.0.86
 - numpy~=2.1.2
